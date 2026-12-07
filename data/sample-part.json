@@ -1,0 +1,72 @@
+{
+  "id": "sample-symmetric-bracket",
+  "title": "对称接头示意件（母图）",
+  "unit": "mm",
+  "description": "底板上有两块关于竖直对称面 x=0 互为镜像的立筋；两筋外侧各有一个相同的角焊接头，内侧 V 形坡口符号的观察侧尚未签定。",
+  "symmetry": {
+    "plane": "x=0",
+    "map": {
+      "E1": "E2",
+      "E2": "E1",
+      "E3": "E4",
+      "E4": "E3"
+    }
+  },
+  "outline": [
+    [-70, -20], [70, -20], [70, 10], [22, 10], [22, 60], [8, 60],
+    [8, 10], [-8, 10], [-8, 60], [-22, 60], [-22, 10], [-70, 10]
+  ],
+  "edges": [
+    { "id": "E1", "label": "1", "joint": "J1", "face": "outer", "from": [-22, 10], "to": [-22, 60], "normal": [-1, 0] },
+    { "id": "E2", "label": "2", "joint": "J1", "face": "inner", "from": [-8, 60], "to": [-8, 10], "normal": [1, 0] },
+    { "id": "E3", "label": "3", "joint": "J2", "face": "inner", "from": [8, 10], "to": [8, 60], "normal": [-1, 0] },
+    { "id": "E4", "label": "4", "joint": "J2", "face": "outer", "from": [22, 60], "to": [22, 10], "normal": [1, 0] }
+  ],
+  "joints": [
+    { "id": "J1", "type": "fillet", "symmetricWith": "J2", "edges": ["E1", "E2"], "base": [-15, 10] },
+    { "id": "J2", "type": "fillet", "symmetricWith": "J1", "edges": ["E4", "E3"], "base": [15, 10] },
+    { "id": "J3", "type": "vgroove", "symmetricWith": "J3", "edges": ["E2", "E3"], "base": [0, 10] }
+  ],
+  "blocks": [
+    {
+      "id": "B1",
+      "symbol": "fillet",
+      "joint": "J1",
+      "edge": "E1",
+      "anchor": [-22, 22],
+      "arrowSide": "A",
+      "bias": { "x": -10, "y": 26 },
+      "note": "角焊 a4，两对称接头相同",
+      "orientationResolved": true,
+      "contractedSide": null
+    },
+    {
+      "id": "B2",
+      "symbol": "fillet",
+      "joint": "J2",
+      "edge": "E4",
+      "anchor": [22, 22],
+      "arrowSide": "A",
+      "bias": { "x": 10, "y": 26 },
+      "note": "角焊 a4，两对称接头相同",
+      "orientationResolved": true,
+      "contractedSide": null
+    },
+    {
+      "id": "B3",
+      "symbol": "vgroove",
+      "joint": "J3",
+      "edge": null,
+      "anchor": [0, 44],
+      "arrowSide": "undecided",
+      "bias": { "x": 0, "y": 34 },
+      "note": "V 形坡口：观察侧待作者补证",
+      "orientationResolved": false,
+      "contractedSide": null
+    }
+  ],
+  "pages": [
+    { "id": "P1", "view": "front", "title": "详图 A：正视（装配观察侧，已签定）", "contractedSide": "front" },
+    { "id": "P2", "view": "back", "title": "详图 B：背视（允许加工者翻面看）", "contractedSide": null }
+  ]
+}

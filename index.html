@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>技术插图视窗 · 对称接头焊缝符号核验</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="app-header">
+      <h1>技术插图视窗：含对称接头的示意件</h1>
+      <p class="open-guide">
+        <strong>怎样打开技术插图视窗：</strong>在项目根目录运行
+        <code>npm start</code>（或 <code>python3 -m http.server 8123</code>），浏览器访问
+        <code>http://localhost:8123/</code>。<br />
+        <strong>怎样载入示例素材：</strong>页面打开后自动载入
+        <code>data/sample-part.json</code>（对称双筋板母图），也可点击右侧「重新载入示例素材」。
+        素材中的符号与附注按图块存储，可从图块连接位置反查原接头。
+      </p>
+    </header>
+
+    <main class="layout">
+      <aside class="sidebar">
+        <section class="panel">
+          <h2>① 观察位置（视图切换）</h2>
+          <div class="btn-row">
+            <button data-view="front">正视</button>
+            <button data-view="back">背视（镜像）</button>
+            <button data-view="mirroredRotated">镜像 + 90°</button>
+            <button data-view="rotated90">旋转 90°</button>
+          </div>
+        </section>
+
+        <section class="panel">
+          <h2>② 符号运输办法</h2>
+          <div class="btn-row">
+            <button data-strategy="semantic">分别运输几何/语义</button>
+            <button data-strategy="preserve">保留源侧别再定向</button>
+            <button data-strategy="naive">朴素镜像（对照）</button>
+          </div>
+        </section>
+
+        <section class="panel">
+          <h2>③ 操作者放置示意</h2>
+          <label>选择限定符号：
+            <select id="symbolSelect"></select>
+          </label>
+          <p class="open-guide">在视窗中点击任一连接边（蓝线/边号）即放置符号，随后从符号朝向查看这次输入的后果。</p>
+        </section>
+
+        <section class="panel">
+          <h2>④ 显示开关</h2>
+          <label class="toggle"><input type="checkbox" id="toggleEdges" checked /> 边号（关掉保留未决 ◇）</label>
+          <label class="toggle"><input type="checkbox" id="toggleBadges" checked /> 验收朝向标记（箭头侧/未决）</label>
+          <div class="btn-row">
+            <button id="reviewBtn" class="primary">独立推导复查</button>
+            <button id="reloadBtn">重新载入示例素材</button>
+          </div>
+        </section>
+
+        <section class="panel acceptance">
+          <h2>⑤ 验收时需要看的符号朝向</h2>
+          <ul>
+            <li><b>绿色圆点 + 标签</b>：箭头实指的连接点，标注「箭头侧 A/B」。</li>
+            <li><b>紫色 ◇</b>：观察侧未签定的未决符号，去标记后仍保留。</li>
+            <li><b>两页卡片角标</b>：背视页「需要翻面」、正视页「保持不翻」。</li>
+            <li><b>预期结论</b>：视图翻转且符号偏置时，箭头仍指向原连接侧。</li>
+          </ul>
+        </section>
+      </aside>
+
+      <section>
+        <section class="panel">
+          <h2 id="sampleTitle">载入中…</h2>
+          <p class="open-guide" id="sampleDesc"></p>
+          <div class="viewport" id="viewport"></div>
+          <div class="status-line" id="status"></div>
+          <pre id="reviewOutput"></pre>
+        </section>
+
+        <section class="pages-grid" id="pages"></section>
+
+        <section class="panel" style="margin-top:16px">
+          <h2>按图块存储的符号/附注 → 反查原接头</h2>
+          <table class="grid">
+            <thead>
+              <tr><th>图块</th><th>符号</th><th>原接头</th><th>源连接边</th><th>箭头侧</th><th>附注语义</th></tr>
+            </thead>
+            <tbody id="traceTable"></tbody>
+          </table>
+        </section>
+      </section>
+    </main>
+
+    <script type="module" src="./app.mjs"></script>
+  </body>
+</html>
