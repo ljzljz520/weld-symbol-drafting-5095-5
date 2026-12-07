@@ -67,6 +67,20 @@
             <li><b>预期结论</b>：视图翻转且符号偏置时，箭头仍指向原连接侧。</li>
           </ul>
         </section>
+
+        <section class="panel migration-panel">
+          <h2>⑥ 镜面图册部件侧别迁移</h2>
+          <p class="open-guide">
+            旧页把观察方向写在页边，裁切即丢证据。转换器只凭「用件页指向的槽壁」复算，
+            页边标注不参与；互补剖面验证左右件。
+          </p>
+          <div class="btn-row">
+            <button id="migrateBtn" class="primary">载入旧版图册并转换</button>
+            <button id="reviewSampleBtn">技术插图视窗复核留样</button>
+            <button id="deliveryBtn">切换到真实交付</button>
+          </div>
+          <p class="open-guide" id="migrationSummary">尚未迁移。</p>
+        </section>
       </aside>
 
       <section>
@@ -89,8 +103,23 @@
             <tbody id="traceTable"></tbody>
           </table>
         </section>
+
+        <section class="panel" style="margin-top:16px">
+          <h2>镜面图册迁移分配（auto / hold / seal 三车道）</h2>
+          <table class="grid">
+            <thead>
+              <tr>
+                <th>旧记录</th><th>车道</th><th>变换</th><th>槽壁复算</th><th>互补剖面</th>
+                <th>原装配侧编号</th><th>镜中取件方向</th><th>封存/交付</th><th>历史注记</th>
+              </tr>
+            </thead>
+            <tbody id="migrationTable"></tbody>
+          </table>
+        </section>
       </section>
     </main>
+
+    <div id="notePopover" class="note-popover" hidden></div>
 
     <script type="module" src="./app.mjs"></script>
   </body>

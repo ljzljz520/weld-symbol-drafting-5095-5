@@ -1,0 +1,276 @@
+{
+  "atlasId": "legacy-mirror-atlas-L9",
+  "kind": "mirror-atlas",
+  "version": "legacy-v1",
+  "title": "镜面图册（旧版）：对称接头示意件的镜面对照页",
+  "unit": "mm",
+  "note": "旧页把观察方向写在页边（marginObservation），一旦按页裁切，页边证据即丢失。本夹具保留了裁切前记录，用于验证旧版转换器。",
+  "outline": [
+    [
+      -70,
+      -20
+    ],
+    [
+      70,
+      -20
+    ],
+    [
+      70,
+      10
+    ],
+    [
+      22,
+      10
+    ],
+    [
+      22,
+      60
+    ],
+    [
+      8,
+      60
+    ],
+    [
+      8,
+      10
+    ],
+    [
+      -8,
+      10
+    ],
+    [
+      -8,
+      60
+    ],
+    [
+      -22,
+      60
+    ],
+    [
+      -22,
+      10
+    ],
+    [
+      -70,
+      10
+    ]
+  ],
+  "symmetry": {
+    "plane": "x=0",
+    "map": {
+      "E1": "E2",
+      "E2": "E1",
+      "E3": "E4",
+      "E4": "E3"
+    }
+  },
+  "edges": [
+    {
+      "id": "E1",
+      "label": "1",
+      "joint": "J1",
+      "face": "outer",
+      "from": [
+        -22,
+        10
+      ],
+      "to": [
+        -22,
+        60
+      ],
+      "normal": [
+        -1,
+        0
+      ]
+    },
+    {
+      "id": "E2",
+      "label": "2",
+      "joint": "J1",
+      "face": "inner",
+      "from": [
+        -8,
+        60
+      ],
+      "to": [
+        -8,
+        10
+      ],
+      "normal": [
+        1,
+        0
+      ]
+    },
+    {
+      "id": "E3",
+      "label": "3",
+      "joint": "J2",
+      "face": "inner",
+      "from": [
+        8,
+        10
+      ],
+      "to": [
+        8,
+        60
+      ],
+      "normal": [
+        -1,
+        0
+      ]
+    },
+    {
+      "id": "E4",
+      "label": "4",
+      "joint": "J2",
+      "face": "outer",
+      "from": [
+        22,
+        60
+      ],
+      "to": [
+        22,
+        10
+      ],
+      "normal": [
+        1,
+        0
+      ]
+    }
+  ],
+  "joints": [
+    {
+      "id": "J1",
+      "type": "fillet",
+      "symmetricWith": "J2",
+      "edges": [
+        "E1",
+        "E2"
+      ],
+      "base": [
+        -15,
+        10
+      ]
+    },
+    {
+      "id": "J2",
+      "type": "fillet",
+      "symmetricWith": "J1",
+      "edges": [
+        "E4",
+        "E3"
+      ],
+      "base": [
+        15,
+        10
+      ]
+    },
+    {
+      "id": "J3",
+      "type": "vgroove",
+      "symmetricWith": "J3",
+      "edges": [
+        "E2",
+        "E3"
+      ],
+      "base": [
+        0,
+        10
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "id": "LP1",
+      "title": "旧页 LP1：背视镜像（观察侧倒置，页边曾有方向标注）",
+      "transform": "mirrorX",
+      "marginObservation": "页边手书：从装配背面观察，左右与母图相反",
+      "marginCropped": true
+    },
+    {
+      "id": "LP2",
+      "title": "旧页 LP2：仅逆时针旋转 90°（图版仅被旋转，无镜像）",
+      "transform": "rotate90",
+      "marginObservation": "页边手书：图版旋转，未翻面",
+      "marginCropped": false
+    }
+  ],
+  "records": [
+    {
+      "id": "LR1",
+      "pageId": "LP1",
+      "symbol": "fillet",
+      "anchor": [
+        22,
+        22
+      ],
+      "assemblyNo": "装配侧 1 号筋",
+      "partSide": "left",
+      "claimedSlotWall": "E1",
+      "complementSection": {
+        "edgeId": "E3",
+        "partSide": "right",
+        "note": "互补剖面：右件外侧 E3 与本件互为镜面对照"
+      },
+      "note": "角焊 a4，两对称接头相同（旧页历史注记）",
+      "observationInverted": true,
+      "transform": "mirrorX"
+    },
+    {
+      "id": "LR2",
+      "pageId": "LP1",
+      "symbol": "fillet",
+      "anchor": [
+        -22,
+        22
+      ],
+      "assemblyNo": "装配侧 2 号筋",
+      "partSide": "right",
+      "claimedSlotWall": "E4",
+      "complementSection": {
+        "edgeId": "E2",
+        "partSide": "left",
+        "note": "互补剖面：左件外侧 E2 与本件互为镜面对照"
+      },
+      "note": "角焊 a4，两对称接头相同（旧页历史注记）",
+      "observationInverted": true,
+      "transform": "mirrorX"
+    },
+    {
+      "id": "LR3",
+      "pageId": "LP1",
+      "symbol": "vgroove",
+      "anchor": [
+        0,
+        44
+      ],
+      "assemblyNo": "中缝 V 形坡口",
+      "partSide": null,
+      "claimedSlotWall": null,
+      "complementSection": null,
+      "note": "V 形坡口：观察侧待作者补证，方位不足，禁止强认侧别",
+      "observationInverted": false,
+      "transform": "mirrorX"
+    },
+    {
+      "id": "LR4",
+      "pageId": "LP2",
+      "symbol": "square",
+      "anchor": [
+        -22,
+        -22
+      ],
+      "assemblyNo": "装配侧 1 号筋（旋转页）",
+      "partSide": "left",
+      "claimedSlotWall": "E1",
+      "complementSection": {
+        "edgeId": "E3",
+        "partSide": "right",
+        "note": "互补剖面：右件外侧 E3 与本件互为对照"
+      },
+      "note": "方形坡口：图版仅被旋转，切到真实交付即可",
+      "observationInverted": false,
+      "transform": "rotate90"
+    }
+  ]
+}
